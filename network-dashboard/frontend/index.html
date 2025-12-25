@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Traffic Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌐 Network Traffic Analysis Dashboard</h1>
+            <p>Real-time Network Usage Monitoring</p>
+        </header>
+
+        <!-- Control Section -->
+        <div class="control-section">
+            <button id="refreshBtn" class="refresh-btn">🔄 Refresh Data</button>
+            <span id="lastUpdate" class="last-update">Last updated: --:--:--</span>
+        </div>
+
+        <!-- Stats Cards Section -->
+        <div class="stats-container">
+            <div class="stat-card total-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>Total Data Used</h3>
+                    <p class="stat-value" id="totalUsage">-- MB</p>
+                    <span class="stat-label">All Traffic</span>
+                </div>
+            </div>
+
+            <div class="stat-card incoming-card">
+                <div class="stat-icon">📥</div>
+                <div class="stat-content">
+                    <h3>Incoming Traffic</h3>
+                    <p class="stat-value" id="incomingTraffic">-- MB</p>
+                    <span class="stat-label">Downloaded</span>
+                </div>
+            </div>
+
+            <div class="stat-card outgoing-card">
+                <div class="stat-icon">📤</div>
+                <div class="stat-content">
+                    <h3>Outgoing Traffic</h3>
+                    <p class="stat-value" id="outgoingTraffic">-- MB</p>
+                    <span class="stat-label">Uploaded</span>
+                </div>
+            </div>
+
+            <div class="stat-card devices-card">
+                <div class="stat-icon">🖥️</div>
+                <div class="stat-content">
+                    <h3>Active Devices</h3>
+                    <p class="stat-value" id="deviceCount">-- </p>
+                    <span class="stat-label">Connected Devices</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-section">
+            <h2>Traffic Over Time</h2>
+            <div class="chart-container">
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-section">
+            <h2>Device Traffic Details</h2>
+            <div class="table-wrapper">
+                <table class="traffic-table">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Incoming (MB)</th>
+                            <th>Outgoing (MB)</th>
+                            <th>Total Usage (MB)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deviceTableBody">
+                        <tr>
+                            <td colspan="4" class="loading">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>📝 Note: This is a simulated network traffic dashboard for educational purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
